@@ -130,7 +130,7 @@ int main(void)
 
     //  Queue of available workers
     int available_workers = 0;
-    char *worker_queue[10] = {0};
+    char worker_queue[10][256] = {{0}};
 
     while (1) {
         zmq_pollitem_t items[] = {
@@ -147,7 +147,9 @@ int main(void)
             //  Queue worker identity for load-balancing
             char *worker_id = s_recv(backend);
             assert(available_workers < NBR_WORKERS);
-            worker_queue[available_workers++] = worker_id;
+            snprintf(worker_queue[available_workers], sizeof(worker_queue[0]), "%s", worker_id);
+            free(worker_id);
+            available_workers++;
 
             //  Second frame is empty
             char *empty = s_recv(backend);
@@ -194,13 +196,9 @@ int main(void)
             free(request);
 
             //  Dequeue and drop the next worker identity
-            free(worker_queue[0]);
             DEQUEUE(worker_queue);
             available_workers--;
         }
-    }
-    for (int i = 0; i < (int) (sizeof(worker_queue) / sizeof(worker_queue[0])); i++) {
-        free(worker_queue[i]);
     }
     zmq_close(frontend);
     zmq_close(backend);
