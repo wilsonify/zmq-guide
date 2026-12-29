@@ -30,7 +30,8 @@ def run():
         message = yield from socket.recv()
         print("Received request: {}".format(message))
         #  Do some "work"
-        yield from asyncio.sleep(1)
+        sleep_task = asyncio.ensure_future(asyncio.sleep(1))
+        yield from sleep_task
         #  Send reply back to client
         message = message.decode('utf-8')
         message = '{}, world'.format(message)

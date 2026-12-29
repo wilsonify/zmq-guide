@@ -24,7 +24,8 @@ def run():
     publisher = Ctx.socket(zmq.PUB)
     publisher.bind(Url)
     # Ensure subscriber connection has time to complete
-    yield from asyncio.sleep(1)
+    sleep_task = asyncio.ensure_future(asyncio.sleep(1))
+    yield from sleep_task
     # Send out all 1,000 topic messages
     for topic_nbr in range(1000):
         yield from publisher.send_multipart([
@@ -37,7 +38,8 @@ def run():
     while True:
         count += 1
         # Send one random update per second
-        yield from asyncio.sleep(1)
+        sleep_task = asyncio.ensure_future(asyncio.sleep(1))
+        yield from sleep_task
         message = [
             b"%03d" % randint(0, 9),
             "Off with his head. {}".format(count).encode('utf-8'),

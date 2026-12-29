@@ -49,10 +49,12 @@ def run_worker():
             break
         if cycles > 3 and randint(0, 5) == 0:
             print("I: (%s) simulating CPU overload" % identity)
-            yield from asyncio.sleep(3)
+            sleep_task = asyncio.ensure_future(asyncio.sleep(3))
+            yield from sleep_task
         print("I: (%s) normal reply" % identity)
         # Do some heavy work
-        yield from asyncio.sleep(1)
+        sleep_task = asyncio.ensure_future(asyncio.sleep(1))
+        yield from sleep_task
         yield from worker.send_multipart(msg)
 
 

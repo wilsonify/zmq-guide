@@ -199,7 +199,7 @@ int main(void)
             available_workers--;
         }
     }
-    for (int i = 0; i < available_workers; i++) {
+    for (int i = 0; i < (int) (sizeof(worker_queue) / sizeof(worker_queue[0])); i++) {
         free(worker_queue[i]);
     }
     zmq_close(frontend);

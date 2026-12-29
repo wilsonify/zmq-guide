@@ -77,11 +77,13 @@ def run_worker(context):
                     break
                 if cycles > 3 and randint(0, 5) == 0:
                     print("I: Simulating CPU overload")
-                    yield from asyncio.sleep(3)
+                    sleep_task = asyncio.ensure_future(asyncio.sleep(3))
+                    yield from sleep_task
                 print("I: Normal reply")
                 yield from worker.send_multipart(frames)
                 liveness = HEARTBEAT_LIVENESS
-                yield from asyncio.sleep(1)  # Do some heavy work
+                sleep_task = asyncio.ensure_future(asyncio.sleep(1))
+                yield from sleep_task  # Do some heavy work
             elif len(frames) == 1 and frames[0] == PPP_HEARTBEAT:
                 print("I: Queue heartbeat")
                 liveness = HEARTBEAT_LIVENESS
@@ -93,7 +95,8 @@ def run_worker(context):
             if liveness == 0:
                 print("W: Heartbeat failure, can't reach queue")
                 print("W: Reconnecting in %0.2fs..." % interval)
-                yield from asyncio.sleep(interval)
+                sleep_task = asyncio.ensure_future(asyncio.sleep(interval))
+                yield from sleep_task
 
                 if interval < INTERVAL_MAX:
                     interval *= 2
