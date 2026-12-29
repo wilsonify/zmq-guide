@@ -6,7 +6,7 @@
 #
 #
 require 'ffi-rzmq'
-require './zhelpers.rb'
+require_relative 'zhelpers'
 
 context = ZMQ::Context.new
 uri = "inproc://example"

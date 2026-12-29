@@ -19,8 +19,8 @@ int main (void)
         //  Set random value, check it was stored
         char key [255];
         char value [10];
-        sprintf (key, "%s%d", SUBTREE, randof (10000));
-        sprintf (value, "%d", randof (1000000));
+        snprintf (key, sizeof(key), "%s%d", SUBTREE, randof (10000));
+        snprintf (value, sizeof(value), "%d", randof (1000000));
         clone_set (clone, key, value, randof (30));
         sleep (1);
     }

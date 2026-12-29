@@ -64,7 +64,7 @@ public:
             if (!socket.recv(&message, 0)) {
                return false;
             }
-         } catch (zmq::error_t error) {
+         } catch (const zmq::error_t& error) {
             std::cout << "E: " << error.what() << std::endl;
             return false;
          }
@@ -92,7 +92,7 @@ public:
              unsigned char * uuidbin = decode_uuid ((char *) data.c_str());
              message.rebuild(17);
              memcpy(message.data(), uuidbin, 17);
-             delete uuidbin;
+             delete[] uuidbin;
           }
           else {
              message.rebuild(data.size());
@@ -100,7 +100,7 @@ public:
           }
           try {
              socket.send(message, part_nbr < m_part_data.size() - 1 ? ZMQ_SNDMORE : 0);
-          } catch (zmq::error_t error) {
+          } catch (const zmq::error_t& error) {
              assert(error.num()!=0);
           }
        }
@@ -275,13 +275,13 @@ public:
       zmq::socket_t output(context, ZMQ_DEALER);
       try {
          output.bind("ipc://zmsg_selftest.ipc");
-      } catch (zmq::error_t error) {
+      } catch (const zmq::error_t& error) {
          assert(error.num()!=0);
       }
       zmq::socket_t input(context, ZMQ_ROUTER);
       try {
          input.connect("ipc://zmsg_selftest.ipc");
-      } catch (zmq::error_t error) {
+      } catch (const zmq::error_t& error) {
          assert(error.num()!=0);
       }
 

@@ -421,10 +421,11 @@ kvmsg_set_prop (kvmsg_t *self, char *name, char *format, ...)
     va_end (args);
 
     //  Allocate name=value string
-    char *prop = malloc (strlen (name) + strlen (value) + 2);
+    size_t prop_size = strlen (name) + strlen (value) + 2;
+    char *prop = malloc (prop_size);
 
     //  Remove existing property if any
-    sprintf (prop, "%s=", name);
+    snprintf (prop, prop_size, "%s=", name);
     char *existing = zlist_first (self->props);
     while (existing) {
         if (memcmp (prop, existing, strlen (prop)) == 0) {

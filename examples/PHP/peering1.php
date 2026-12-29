@@ -54,7 +54,7 @@ while (true) {
         //  We stick our own address onto the envelope
         $statebe->send($self, ZMQ::MODE_SNDMORE);
         //  Send random value for worker availability
-        $statebe->send(mt_rand(1, 10));
+        $statebe->send(random_int(1, 10));
 
     }
 }

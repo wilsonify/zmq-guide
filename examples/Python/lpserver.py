@@ -26,7 +26,7 @@ while True:
     if cycles > 3 and randint(0, 3) == 0:
         print("I: Simulating a crash")
         break
-    elif cycles > 3 and randint(0, 3) == 0:
+    if cycles > 3 and randint(0, 3) == 0:
         print("I: Simulating CPU overload")
         time.sleep(2)
 

@@ -134,7 +134,7 @@ static void
 s_set_id (void *socket)
 {
     char identity [10];
-    sprintf (identity, "%04X-%04X", within (0x10000), within (0x10000));
+    snprintf (identity, sizeof(identity), "%04X-%04X", within (0x10000), within (0x10000));
     zmq_setsockopt (socket, ZMQ_IDENTITY, identity, strlen (identity));
 }
 

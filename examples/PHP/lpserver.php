@@ -19,10 +19,11 @@ while (true) {
     $cycles++;
 
     //  Simulate various problems, after a few cycles
-    if ($cycles > 3 && rand(0, 3) == 0) {
+    if ($cycles > 3 && random_int(0, 3) == 0) {
         echo "I: simulating a crash", PHP_EOL;
         break;
-    } elseif ($cycles > 3 && rand(0, 3) == 0) {
+    }
+    if ($cycles > 3 && random_int(0, 3) == 0) {
         echo "I: simulating CPU overload", PHP_EOL;
         sleep(5);
     }

@@ -29,9 +29,11 @@ public:
     void start() {
         // generate random identity
         char identity[10] = {};
-        sprintf(identity, "%04X-%04X", within(0x10000), within(0x10000));
+        int identity_len = snprintf(identity, sizeof(identity), "%04X-%04X", within(0x10000), within(0x10000));
+        if (identity_len < 0) identity_len = 0;
+        if (identity_len >= (int) sizeof(identity)) identity_len = (int) sizeof(identity) - 1;
         printf("%s\n", identity);
-        client_socket_.setsockopt(ZMQ_IDENTITY, identity, strlen(identity));
+        client_socket_.setsockopt(ZMQ_IDENTITY, identity, identity_len);
         client_socket_.connect("tcp://localhost:5570");
 
         zmq::pollitem_t items[] = {
@@ -47,9 +49,11 @@ public:
                         s_dump(client_socket_);
                     }
                 }
-                char request_string[16] = {};
-                sprintf(request_string, "request #%d", ++request_nbr);
-                client_socket_.send(request_string, strlen(request_string));
+                char request_string[32] = {};
+                int request_len = snprintf(request_string, sizeof(request_string), "request #%d", ++request_nbr);
+                if (request_len < 0) request_len = 0;
+                if (request_len >= (int) sizeof(request_string)) request_len = (int) sizeof(request_string) - 1;
+                client_socket_.send(request_string, request_len);
             }
         }
         catch (std::exception &e) {}

@@ -31,7 +31,7 @@ function subscriber()
         }
 
         //  Work for 1 msec plus some random additional time
-        usleep(1000 + rand(0, 1000));
+        usleep(1000 + random_int(0, 1000));
     }
 }
 

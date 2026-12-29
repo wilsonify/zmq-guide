@@ -8,7 +8,7 @@
 # Based on Python example by Min RK
 
 require 'ffi-rzmq'
-require './mdp.rb'
+require_relative 'mdp'
 
 class MajorDomoWorker
   HEARTBEAT_LIVENESS = 3 # 3-5 is reasonable
@@ -31,7 +31,7 @@ class MajorDomoWorker
   end
 
   def recv reply
-    if reply and @reply_to
+    if reply && @reply_to
       reply = reply.is_a?(Array) ? [@reply_to, ''].concat(reply) : [@reply_to, '', reply]
       send_to_broker MDP::W_REPLY, nil, reply
     end

@@ -35,7 +35,7 @@ int main (void)
         workload = randof (100) + 1;
         total_msec += workload;
         char string [10];
-        sprintf (string, "%d", workload);
+        snprintf (string, sizeof(string), "%d", workload);
         s_send (sender, string);
     }
     printf ("Total expected cost: %d msec\n", total_msec);

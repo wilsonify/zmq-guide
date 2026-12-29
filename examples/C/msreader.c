@@ -38,8 +38,4 @@ int main (void)
         //  No activity, so sleep for 1 msec
         s_sleep (1);
     }
-    zmq_close (receiver);
-    zmq_close (subscriber);
-    zmq_ctx_destroy (context);
-    return 0;
 }

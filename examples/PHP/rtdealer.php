@@ -59,7 +59,7 @@ sleep(1);
 //  Send 10 tasks scattered to A twice as often as B
 for ($task_nbr = 0; $task_nbr != 10; $task_nbr++) {
     //  Send two message parts, first the address...
-    if (mt_rand(0, 2) > 0) {
+    if (random_int(0, 2) > 0) {
         $client->send("A", ZMQ::MODE_SNDMORE);
     } else {
         $client->send("B", ZMQ::MODE_SNDMORE);

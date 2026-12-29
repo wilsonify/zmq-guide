@@ -21,7 +21,7 @@ function client_task()
     $client = new ZMQSocket($context, ZMQ::SOCKET_DEALER);
 
     //  Generate printable identity for the client
-    $identity = sprintf ("%04X", rand(0, 0x10000));
+    $identity = sprintf ("%04X", random_int(0, 0x10000));
     $client->setSockOpt(ZMQ::SOCKOPT_IDENTITY, $identity);
     $client->connect("tcp://localhost:5570");
 
@@ -115,10 +115,10 @@ function server_worker()
         assert($zmsg->parts() == 2);
 
         // Send 0..4 replies back
-        $replies = rand(0,4);
+        $replies = random_int(0,4);
         for ($reply = 0; $reply < $replies; $reply++) {
             //  Sleep for some fraction of a second
-            usleep(rand(0,1000) + 1);
+            usleep(random_int(0,1000) + 1);
             $zmsg->send(false);
         }
 

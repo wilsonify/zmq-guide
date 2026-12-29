@@ -7,7 +7,7 @@
 # Based on Python example by Min RK
 
 require 'ffi-rzmq'
-require './mdp.rb'
+require_relative 'mdp'
 
 class MajorDomoBroker
   HEARTBEAT_INTERVAL = 2500
@@ -150,7 +150,7 @@ class MajorDomoBroker
       when MDP::W_READY
         service = message.shift
 
-        if worker_exists or service.start_with?(INTERNAL_SERVICE_PREFIX)
+        if worker_exists || service.start_with?(INTERNAL_SERVICE_PREFIX)
           delete_worker worker, true # not first command in session
         else
           worker.service = require_service service
@@ -172,7 +172,7 @@ class MajorDomoBroker
   def dispatch service, message
     service.requests << message if message
 
-    while service.waiting.any? and service.requests.any?
+    while service.waiting.any? && service.requests.any?
       message = service.requests.shift
       worker = service.waiting.shift
       @waiting.delete worker

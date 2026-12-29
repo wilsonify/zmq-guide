@@ -23,10 +23,7 @@ int main (void)
 
         //  Send message to all subscribers
         char update [20];
-        sprintf (update, "%05d %d %d", zipcode, temperature, relhumidity);
+        snprintf (update, sizeof(update), "%05d %d %d", zipcode, temperature, relhumidity);
         s_send (publisher, update);
     }
-    zmq_close (publisher);
-    zmq_ctx_destroy (context);
-    return 0;
 }

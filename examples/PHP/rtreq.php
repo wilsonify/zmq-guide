@@ -26,7 +26,7 @@ function worker_thread()
         $total++;
 
         //  Do some random work
-        usleep(mt_rand(1, 1000000));
+        usleep(random_int(1, 1000000));
     }
 }
 

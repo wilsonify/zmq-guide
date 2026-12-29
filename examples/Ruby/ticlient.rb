@@ -6,7 +6,7 @@
 # Author: Tom van Leeuwen <tom@vleeuwen.eu>
 # Based on Python example by Min RK
 
-require './mdcliapi2.rb'
+require_relative 'mdcliapi2'
 
 def service_call session, service, request
   # Returns reponse if successful (status code 200 OK), else nil

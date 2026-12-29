@@ -41,7 +41,6 @@ int main (void)
         s_sendmore(responder,identity);  //send identity frame
         s_sendmore(responder,"");        //send empty delimiter frame
         s_send (responder, "World");     //send data frame
-        memset(identity, 0, sizeof(identity));  //clear up identity array
     }
 
     zmq_close(responder);

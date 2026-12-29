@@ -12,7 +12,7 @@ $context = new ZMQContext();
 $worker = new ZMQSocket($context, ZMQ::SOCKET_REQ);
 
 //  Set random identity to make tracing easier
-$identity = sprintf ("%04X-%04X", rand(0, 0x10000), rand(0, 0x10000));
+$identity = sprintf ("%04X-%04X", random_int(0, 0x10000), random_int(0, 0x10000));
 $worker->setSockOpt(ZMQ::SOCKOPT_IDENTITY, $identity);
 $worker->connect("tcp://localhost:5556");
 
@@ -27,10 +27,11 @@ while (true) {
     $cycles++;
 
     //  Simulate various problems, after a few cycles
-    if ($cycles > 3 && rand(0, 3) == 0) {
+    if ($cycles > 3 && random_int(0, 3) == 0) {
         printf ("I: (%s) simulating a crash%s", $identity, PHP_EOL);
         break;
-    } elseif ($cycles > 3 && rand(0, 3) == 0) {
+    }
+    if ($cycles > 3 && random_int(0, 3) == 0) {
         printf ("I: (%s) simulating CPU overload%s", $identity, PHP_EOL);
         sleep(5);
     }

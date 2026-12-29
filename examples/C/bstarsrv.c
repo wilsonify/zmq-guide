@@ -195,7 +195,7 @@ int main (int argc, char *argv [])
         //  If we timed out, send state to peer
         if (zclock_time () >= send_state_at) {
             char message [2];
-            sprintf (message, "%d", fsm.state);
+            snprintf (message, sizeof(message), "%d", fsm.state);
             zstr_send (statepub, message);
             send_state_at = zclock_time () + HEARTBEAT;
         }

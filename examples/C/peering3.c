@@ -30,7 +30,7 @@ client_task (void *args)
         int burst = randof (15);
         while (burst--) {
             char task_id [5];
-            sprintf (task_id, "%04X", randof (0x10000));
+            snprintf (task_id, sizeof(task_id), "%04X", randof (0x10000));
 
             //  Send request with random hex ID
             zstr_send (client, task_id);

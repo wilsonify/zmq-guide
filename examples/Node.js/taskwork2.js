@@ -10,7 +10,7 @@ var zmq        = require('zeromq')
   , controller = zmq.socket('sub');
 
 receiver.on('message', function(buf) {
-  var msec = parseInt(buf.toString(), 10);
+  var msec = Number.parseInt(buf.toString(), 10);
 
   // simple progress indicator for the viewer
   process.stdout.write(buf.toString() + ".");

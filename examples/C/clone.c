@@ -84,7 +84,7 @@ void
 clone_set (clone_t *self, char *key, char *value, int ttl)
 {
     char ttlstr [10];
-    sprintf (ttlstr, "%d", ttl);
+    snprintf (ttlstr, sizeof(ttlstr), "%d", ttl);
 
     assert (self);
     zmsg_t *msg = zmsg_new ();

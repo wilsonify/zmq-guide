@@ -5,7 +5,7 @@
 # Author : Tom van Leeuwen <tom@vleeuwen.eu>
 # Based on Python example by Min RK
 
-require './mdcliapi2.rb'
+require_relative 'mdcliapi2'
 
 client = MajorDomoClient.new('tcp://localhost:5555')
 requests = 100000

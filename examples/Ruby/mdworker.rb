@@ -4,7 +4,7 @@
 #
 # Author: Tom van Leeuwen <tom@vleeuwen.eu>
 
-require './mdwrkapi.rb'
+require_relative 'mdwrkapi'
 
 worker = MajorDomoWorker.new('tcp://localhost:5555', 'echo')
 reply = nil

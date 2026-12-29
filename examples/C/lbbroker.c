@@ -130,7 +130,7 @@ int main(void)
 
     //  Queue of available workers
     int available_workers = 0;
-    char *worker_queue[10];
+    char *worker_queue[10] = {0};
 
     while (1) {
         zmq_pollitem_t items[] = {
@@ -175,7 +175,7 @@ int main(void)
         //  .split handling a client request
         //  Here is how we handle a client request:
 
-        if (items[1].revents & ZMQ_POLLIN) {
+        if (available_workers > 0 && (items[1].revents & ZMQ_POLLIN)) {
             //  Now get next client request, route to last-used worker
             //  Client request is [identity][empty][request]
             char *client_id = s_recv(frontend);
@@ -198,6 +198,9 @@ int main(void)
             DEQUEUE(worker_queue);
             available_workers--;
         }
+    }
+    for (int i = 0; i < available_workers; i++) {
+        free(worker_queue[i]);
     }
     zmq_close(frontend);
     zmq_close(backend);

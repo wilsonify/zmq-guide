@@ -41,7 +41,7 @@ function worker_thread ($self)
         $zmsg->recv();
 
         sleep(1);
-        $zmsg->body_fmt("OK - %04x", mt_rand(0, 0x10000));
+        $zmsg->body_fmt("OK - %04x", random_int(0, 0x10000));
         $zmsg->send();
     }
 }
@@ -188,8 +188,8 @@ while (true) {
 
                 //  If reroutable, send to cloud 20% of the time
                 //  Here we'd normally use cloud status information
-                if ($reroutable && $_SERVER['argc'] > 2 && mt_rand(0, 4) == 0) {
-                    $zmsg->wrap($_SERVER['argv'][mt_rand(2, ($_SERVER['argc']-1))]);
+                if ($reroutable && $_SERVER['argc'] > 2 && random_int(0, 4) == 0) {
+                    $zmsg->wrap($_SERVER['argv'][random_int(2, ($_SERVER['argc']-1))]);
                     $zmsg->set_socket($cloudbe)->send();
                 } else {
                     $zmsg->wrap(array_shift($worker_queue), "");

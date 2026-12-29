@@ -37,7 +37,7 @@ publisher_thread (void *args, zctx_t *ctx, void *pipe)
 
     while (!zctx_interrupted) {
         char string [10];
-        sprintf (string, "%c-%05d", randof (10) + 'A', randof (100000));
+        snprintf (string, sizeof(string), "%c-%05d", randof (10) + 'A', randof (100000));
         if (zstr_send (publisher, string) == -1)
             break;              //  Interrupted
         zclock_sleep (100);     //  Wait for 1/10th second

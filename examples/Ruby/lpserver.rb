@@ -35,7 +35,8 @@ if $0 == __FILE__
       if rand(3) == 0
         puts "I: simulating a crash"
         break
-      elsif rand(3) == 0
+      end
+      if rand(3) == 0
         puts "I: simulating CPU overload"
         sleep(3)
       end

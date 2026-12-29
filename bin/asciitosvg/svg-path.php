@@ -344,19 +344,7 @@ function A2S_SVGPathTokenName(/* int */ $tokenType){
 ** the value.
 */
 private function yy_destructor($yymajor, $yypminor){
-  switch( $yymajor ){
-    /* Here is inserted the actions which take place when a
-    ** terminal or non-terminal is destroyed.  This can happen
-    ** when the symbol is popped from the stack during a
-    ** reduce or during error processing or when a parser is 
-    ** being destroyed before it is finished parsing.
-    **
-    ** Note: during a reduce, the only symbols destroyed are those
-    ** which appear on the RHS of the rule, but which are not used
-    ** inside the C code.
-    */
-    default:  break;   /* If no destructor action specified: do nothing */
-  }
+  /* No destructor actions are defined for this parser. */
 }
 
 /*

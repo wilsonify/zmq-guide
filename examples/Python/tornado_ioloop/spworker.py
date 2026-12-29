@@ -49,7 +49,7 @@ def run_worker():
         if cycles > 3 and randint(0, 5) == 0:
             print("I: (%s) simulating a crash" % identity)
             break
-        elif cycles > 3 and randint(0, 5) == 0:
+        if cycles > 3 and randint(0, 5) == 0:
             print("I: (%s) simulating CPU overload" % identity)
             yield gen.sleep(3)
         print("I: (%s) normal reply" % identity)

@@ -12,11 +12,17 @@ int main (int argc, char *argv[])
 
     //  This is where the weather server sits
     zmq::socket_t frontend(context, ZMQ_SUB);
-    frontend.connect("tcp://192.168.55.210:5556");
+    const char *frontend_addr = getenv("WU_FRONTEND_ENDPOINT");
+    if (!frontend_addr)
+        frontend_addr = "tcp://127.0.0.1:5556";
+    frontend.connect(frontend_addr);
 
     //  This is our public endpoint for subscribers
     zmq::socket_t backend (context, ZMQ_PUB);
-    backend.bind("tcp://10.1.1.0:8100");
+    const char *backend_addr = getenv("WU_BACKEND_ENDPOINT");
+    if (!backend_addr)
+        backend_addr = "tcp://*:8100";
+    backend.bind(backend_addr);
 
     //  Subscribe on everything
     frontend.setsockopt(ZMQ_SUBSCRIBE, "", 0);

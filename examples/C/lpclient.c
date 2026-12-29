@@ -16,7 +16,7 @@ int main()
     {
         // We send a request, then we get a reply
         char request[10];
-        sprintf(request, "%d", ++sequence);
+        snprintf(request, sizeof(request), "%d", ++sequence);
         zstr_send(client, request);
         int expect_reply = 1;
         while(expect_reply)
@@ -69,7 +69,7 @@ int main()
                 }
             }
         }
-        zsock_destroy(&client);
-        return 0;
     }
+    zsock_destroy(&client);
+    return 0;
 }

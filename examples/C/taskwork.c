@@ -26,8 +26,4 @@ int main (void)
         free (string);
         s_send (sender, "");        //  Send results to sink
     }
-    zmq_close (receiver);
-    zmq_close (sender);
-    zmq_ctx_destroy (context);
-    return 0;
 }

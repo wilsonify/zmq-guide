@@ -20,7 +20,7 @@ int main (void)
     while (!zctx_interrupted) {
         //  We send a request, then we work to get a reply
         char request [10];
-        sprintf (request, "%d", ++sequence);
+        snprintf (request, sizeof(request), "%d", ++sequence);
         zstr_send (client, request);
 
         int expect_reply = 1;

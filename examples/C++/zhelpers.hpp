@@ -116,11 +116,11 @@ inline static bool s_recv(zmq::socket_t & socket, std::string & ostring, int fla
 
 //  Convert C string to 0MQ string and send to socket
 inline static int
-s_send(void *socket, const char *string, int flags = 0) {
+s_send(void *socket, const std::string & string, int flags = 0) {
 	int rc;
 	zmq_msg_t message;
-	zmq_msg_init_size(&message, strlen(string));
-	memcpy(zmq_msg_data(&message), string, strlen(string));
+	zmq_msg_init_size(&message, string.size());
+	memcpy(zmq_msg_data(&message), string.data(), string.size());
 	rc = zmq_msg_send(&message, socket, flags);
 	assert(-1 != rc);
 	zmq_msg_close(&message);
@@ -140,11 +140,11 @@ s_send (zmq::socket_t & socket, const std::string & string, int flags = 0) {
 
 //  Sends string as 0MQ string, as multipart non-terminal
 inline static int
-s_sendmore(void *socket, char *string) {
+s_sendmore(void *socket, const std::string & string) {
 	int rc;
 	zmq_msg_t message;
-	zmq_msg_init_size(&message, strlen(string));
-	memcpy(zmq_msg_data(&message), string, strlen(string));
+	zmq_msg_init_size(&message, string.size());
+	memcpy(zmq_msg_data(&message), string.data(), string.size());
 	//rc = zmq_send(socket, string, strlen(string), ZMQ_SNDMORE);
 	rc = zmq_msg_send(&message, socket, ZMQ_SNDMORE);
 	assert(-1 != rc);
@@ -296,9 +296,14 @@ inline static void
 s_console (const char *format, ...)
 {
     time_t curtime = time (NULL);
-    struct tm *loctime = localtime (&curtime);
+    struct tm timeinfo;
+#if (defined (WIN32))
+    localtime_s (&timeinfo, &curtime);
+#else
+    localtime_r (&curtime, &timeinfo);
+#endif
     char *formatted = new char[20];
-    strftime (formatted, 20, "%y-%m-%d %H:%M:%S ", loctime);
+    strftime (formatted, 20, "%y-%m-%d %H:%M:%S ", &timeinfo);
     printf ("%s", formatted);
     delete[] formatted;
 

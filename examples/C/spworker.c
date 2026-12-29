@@ -13,7 +13,7 @@ int main (void)
     //  Set random identity to make tracing easier
     srandom ((unsigned) time (NULL));
     char identity [10];
-    sprintf (identity, "%04X-%04X", randof (0x10000), randof (0x10000));
+    snprintf (identity, sizeof(identity), "%04X-%04X", randof (0x10000), randof (0x10000));
     zmq_setsockopt (worker, ZMQ_IDENTITY, identity, strlen (identity));
     zsocket_connect (worker, "tcp://localhost:5556");
 

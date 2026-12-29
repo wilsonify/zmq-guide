@@ -89,13 +89,13 @@ void listener()
         // If we get a message, print the contents
         if (items[0].revents & ZMQ_POLLIN)
         {
-            char recvBuf[PING_MSG_SIZE] = {0};
+            char recvBuf[PING_MSG_SIZE + 1] = {0};
             #ifdef _WIN32
             int saSize = sizeof(struct sockaddr_in);
             #else
             socklen_t saSize = sizeof(struct sockaddr_in);
             #endif // _WIN32
-            size_t size = recvfrom(fdSocket, recvBuf, PING_MSG_SIZE + 1, 0, (sockaddr*)&saListen, &saSize);
+            size_t size = recvfrom(fdSocket, recvBuf, sizeof(recvBuf) - 1, 0, (sockaddr*)&saListen, &saSize);
             {
                 std::string ip(inet_ntoa(saListen.sin_addr));
                 INFO_OUT("received: " + std::string(recvBuf) + " from " + ip);
@@ -164,8 +164,8 @@ int main()
         for (int i = 0; i < 5; i++)
         {
             char buffer[PING_MSG_SIZE] = {0};
-            strcpy(&buffer[0], "!");
-            int bytes = sendto(fdSocket, buffer, PING_MSG_SIZE + 1, 0, (sockaddr*)&saBroadcast, sizeof(struct sockaddr_in));
+            buffer[0] = '!';
+            int bytes = sendto(fdSocket, buffer, sizeof(buffer), 0, (sockaddr*)&saBroadcast, sizeof(struct sockaddr_in));
             if (bytes == SOCKET_ERROR)
             {
                 ERROR_OUT("broadcast : sendto failed");

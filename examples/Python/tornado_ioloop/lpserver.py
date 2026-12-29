@@ -45,7 +45,7 @@ def run_server():
             # this process and start another.
             yield gen.sleep(2)
             break
-        elif cycles > 3 and randint(0, 3) == 0:
+        if cycles > 3 and randint(0, 3) == 0:
             print("I: Simulating CPU overload")
             yield gen.sleep(2)
         print("I: Normal request (%s)" % request)

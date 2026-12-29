@@ -36,7 +36,4 @@ int main (void)
             }
         }
     }
-    zmq_close (subscriber);
-    zmq_ctx_destroy (context);
-    return 0;
 }

@@ -40,7 +40,10 @@ def worker_task
     # Get workload from router, until finished
     workload = receive_string worker
 
-    p "Processed: #{total} tasks" and break if workload == 'END'
+    if workload == 'END'
+      p "Processed: #{total} tasks"
+      break
+    end
     total += 1
 
     # Do some random work

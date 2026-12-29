@@ -4,7 +4,7 @@
 #
 # Author : Tom van Leeuwen <tom@vleeuwen.eu>
 
-require './mdcliapi2.rb'
+require_relative 'mdcliapi2'
 
 client = MajorDomoClient.new('tcp://localhost:5555')
 client.send('mmi.service', 'echo')

@@ -27,11 +27,11 @@ function client_thread($self)
     $readable = $writeable = array();
 
     while (true) {
-        sleep(mt_rand(0, 4));
-        $burst = mt_rand(1, 14);
+        sleep(random_int(0, 4));
+        $burst = random_int(1, 14);
         while ($burst--) {
             //  Send request with random hex ID
-            $task_id = sprintf("%04X", mt_rand(0, 10000));
+            $task_id = sprintf("%04X", random_int(0, 10000));
             $client->send($task_id);
 
             //  Wait max ten seconds for a reply, then complain
@@ -68,7 +68,7 @@ function worker_thread ($self)
         $zmsg = new Zmsg($worker);
         $zmsg->recv();
 
-        sleep(mt_rand(0,2));
+        sleep(random_int(0,2));
         $zmsg->send();
     }
 }
@@ -256,7 +256,7 @@ while (true) {
                 } else {
                     //  Route to random broker peer
                     printf ("I: route request %s to cloud...%s", $zmsg->body(), PHP_EOL);
-                    $zmsg->wrap($_SERVER['argv'][mt_rand(2, ($_SERVER['argc']-1))]);
+                    $zmsg->wrap($_SERVER['argv'][random_int(2, ($_SERVER['argc']-1))]);
                     $zmsg->set_socket($cloudbe)->send();
                 }
             }

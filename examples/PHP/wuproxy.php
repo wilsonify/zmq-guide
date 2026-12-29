@@ -8,11 +8,11 @@ $context = new ZMQContext();
 
 //  This is where the weather server sits
 $frontend = new ZMQSocket($context, ZMQ::SOCKET_SUB);
-$frontend->connect("tcp://192.168.55.210:5556");
+$frontend->connect((getenv("WU_FRONTEND_ENDPOINT") ?: "tcp://127.0.0.1:5556"));
 
 //  This is our public endpoint for subscribers
 $backend = new ZMQSocket($context, ZMQ::SOCKET_PUB);
-$backend->bind("tcp://10.1.1.0:8100");
+$backend->bind((getenv("WU_BACKEND_ENDPOINT") ?: "tcp://*:8100"));
 
 //  Subscribe on everything
 $frontend->setSockOpt(ZMQ::SOCKOPT_SUBSCRIBE, "");

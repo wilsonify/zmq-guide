@@ -24,9 +24,9 @@ var total_temp = 0
   , temps      = 0;
 subscriber.on('message', function(data) {
   var pieces      = data.toString().split(" ")
-    , zipcode     = parseInt(pieces[0], 10)
-    , temperature = parseInt(pieces[1], 10)
-    , relhumidity = parseInt(pieces[2], 10);
+    , zipcode     = Number.parseInt(pieces[0], 10)
+    , temperature = Number.parseInt(pieces[1], 10)
+    , relhumidity = Number.parseInt(pieces[2], 10);
 
   temps += 1;
   total_temp += temperature;

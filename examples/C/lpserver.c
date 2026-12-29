@@ -23,6 +23,7 @@ int main (void)
         //  Simulate various problems, after a few cycles
         if (cycles > 3 && randof (3) == 0) {
             printf ("I: simulating a crash\n");
+            free (request);
             break;
         }
         else

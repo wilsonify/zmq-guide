@@ -46,7 +46,7 @@ int main (int argc, char *argv[])
 
         message.rebuild(10);
         memset(message.data(), '\0', 10);
-        sprintf ((char *) message.data(), "%d", workload);
+        snprintf ((char *) message.data(), message.size(), "%d", workload);
         sender.send(message);
     }
     std::cout << "Total expected cost: " << total_msec << " msec" << std::endl;

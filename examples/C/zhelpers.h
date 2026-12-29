@@ -132,7 +132,7 @@ static void
 s_set_id (void *socket)
 {
     char identity [10];
-    sprintf (identity, "%04X-%04X", randof (0x10000), randof (0x10000));
+    snprintf (identity, sizeof(identity), "%04X-%04X", randof (0x10000), randof (0x10000));
     zmq_setsockopt (socket, ZMQ_IDENTITY, identity, strlen (identity));
 }
 #else
@@ -141,7 +141,7 @@ static void
 s_set_id(void *socket, intptr_t id)
 {
     char identity [10];
-    sprintf(identity, "%04X", (int)id);
+    snprintf(identity, sizeof(identity), "%04X", (int)id);
     zmq_setsockopt(socket, ZMQ_IDENTITY, identity, strlen(identity));
 }
 #endif
@@ -182,9 +182,14 @@ static void
 s_console (const char *format, ...)
 {
     time_t curtime = time (NULL);
-    struct tm *loctime = localtime (&curtime);
+    struct tm timeinfo;
+#if (defined (WIN32))
+    localtime_s (&timeinfo, &curtime);
+#else
+    localtime_r (&curtime, &timeinfo);
+#endif
     char *formatted = (char*)malloc (20);
-    strftime (formatted, 20, "%y-%m-%d %H:%M:%S ", loctime);
+    strftime (formatted, 20, "%y-%m-%d %H:%M:%S ", &timeinfo);
     printf ("%s", formatted);
     free (formatted);
 

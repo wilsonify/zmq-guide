@@ -8,7 +8,7 @@
 # Based on Python example by Min RK
 
 require 'ffi-rzmq'
-require './mdp.rb'
+require_relative 'mdp'
 
 class MajorDomoClient
   include MDP

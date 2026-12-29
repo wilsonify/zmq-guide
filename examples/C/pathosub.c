@@ -14,7 +14,7 @@ int main (int argc, char *argv [])
 
     srandom ((unsigned) time (NULL));
     char subscription [5];
-    sprintf (subscription, "%03d", randof (1000));
+    snprintf (subscription, sizeof(subscription), "%03d", randof (1000));
     zsocket_set_subscribe (subscriber, subscription);
     
     while (true) {

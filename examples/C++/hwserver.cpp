@@ -35,5 +35,4 @@ int main () {
         memcpy (reply.data (), "World", 5);
         socket.send (reply);
     }
-    return 0;
 }

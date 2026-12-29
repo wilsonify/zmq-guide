@@ -14,9 +14,9 @@ $publisher->bind("ipc://weather.ipc");
 
 while (true) {
     //  Get values that will fool the boss
-    $zipcode     = mt_rand(0, 100000);
-    $temperature = mt_rand(-80, 135);
-    $relhumidity = mt_rand(10, 60);
+    $zipcode     = random_int(0, 100000);
+    $temperature = random_int(-80, 135);
+    $relhumidity = random_int(10, 60);
 
     //  Send message to all subscribers
     $update = sprintf ("%05d %d %d", $zipcode, $temperature, $relhumidity);

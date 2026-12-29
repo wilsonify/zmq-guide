@@ -7,8 +7,8 @@
 # Author: Tom van Leeuwen <tom@vleeuwen.eu>
 # Based on Python example by Min RK
 
-require './mdcliapi2.rb'
-require './mdwrkapi.rb'
+require_relative 'mdcliapi2'
+require_relative 'mdwrkapi'
 require 'pathname'
 require 'securerandom'
 require 'json'
@@ -94,7 +94,7 @@ def service_success client, uuid
   client.send('mmi.service', mmi_request)
   mmi_reply = client.recv
 
-  if mmi_reply and mmi_reply.first == "200"
+  if mmi_reply && mmi_reply.first == "200"
     client.send service, request
     reply = client.recv
     if reply
